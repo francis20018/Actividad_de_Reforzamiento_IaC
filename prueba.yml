@@ -1,0 +1,4 @@
+- hosts: localhost
+  tasks:
+    - name: Prueba de Ansible
+      command: echo 'Hola desde Ansible'

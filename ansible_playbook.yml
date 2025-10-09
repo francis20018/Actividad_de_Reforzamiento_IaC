@@ -1,0 +1,61 @@
+---
+- name: Configurar balanceador NGINX y firewall con Ansible
+  hosts: localhost
+  become: true
+
+  vars:
+    # Puertos que deben estar permitidos por el firewall
+    allowed_ports:
+      - 22      # SSH (opcional)
+      - 8080    # NGINX (proxy)
+      - 3001    # app1
+      - 3002    # app2
+      - 3003    # app3
+      - 3000    # Grafana u otro servicio
+
+  tasks:
+
+    # ==========================
+    # BLOQUE 1: CONFIGURAR NGINX
+    # ==========================
+
+    
+    # ==========================
+    # BLOQUE 2: CONFIGURAR FIREWALL (UFW)
+    # ==========================
+
+    - name: "Instalar UFW"
+      ansible.builtin.apt:
+        name: ufw
+        state: present
+        update_cache: true
+
+    - name: "Política por defecto: denegar entradas"
+      community.general.ufw:
+        direction: incoming
+        policy: deny
+
+    - name: "Política por defecto: permitir salidas"
+      community.general.ufw:
+        direction: outgoing
+        policy: allow
+
+    - name: "Permitir puertos necesarios"
+      community.general.ufw:
+        rule: allow
+        port: "{{ item }}"
+        proto: tcp
+      loop: "{{ allowed_ports }}"
+
+    - name: "Activar firewall UFW"
+      community.general.ufw:
+        state: enabled
+
+    - name: "Mostrar estado actual del firewall"
+      ansible.builtin.command: ufw status verbose
+      register: ufw_status
+      changed_when: false
+
+    - name: "Mostrar resultado en terminal"
+      ansible.builtin.debug:
+        var: ufw_status.stdout_lines

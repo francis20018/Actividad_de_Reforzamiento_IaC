@@ -1,4 +1,3 @@
-
 terraform {
   required_providers {
     docker = {
@@ -12,15 +11,18 @@ provider "docker" {}
 
 # Red para apps
 resource "docker_network" "app_net" {
-  name = "app_net"
+  name            = "app_net"
+  check_duplicate = false
 }
 
 # Red de persistencia
 resource "docker_network" "persistence_net" {
-  name = "persistence_net"
+  name            = "persistence_net"
+  check_duplicate = false
 }
 
 # Red de monitoreo
 resource "docker_network" "monitor_net" {
-  name = "monitor_net"
+  name            = "monitor_net"
+  check_duplicate = false
 }

@@ -1,12 +1,12 @@
 
-# Ambiente DEV con Terraform + Docker
+# 🌱 Ambiente DEV con Terraform + Docker
 
 Este proyecto crea un entorno de desarrollo local con los siguientes servicios:
 - 3 contenedores **Nginx** (`app1`, `app2`, `app3`) en la red `app_net`
 - **Redis** y **PostgreSQL** en la red `persistence_net`
 - **Grafana** en la red `monitor_net`
 
-## Instrucciones
+## 🚀 Instrucciones
 
 1. Clonar el repositorio o descomprimir el ZIP
    ```bash
@@ -44,7 +44,7 @@ Este proyecto crea un entorno de desarrollo local con los siguientes servicios:
    terraform destroy -auto-approve
    ```
 
-## Convenciones de commits
+## 🧠 Convenciones de commits
 Usar **Conventional Commits**:
 - `feat:` nueva funcionalidad
 - `fix:` corrección de errores
